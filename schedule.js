@@ -14,7 +14,7 @@ function hlab(h){h=h%24;return((h+11)%12+1)+" "+(h>=12?"PM":"AM");}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
 function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 var RECUR={none:"Does not repeat",daily:"Every day",weekdays:"Weekdays",weekends:"Weekends",weekly:"Weekly"};
-var TONES=[["ink","#111111"],["graphite","#555555"],["stone","#9a9a9a"],["sand","#c9bfae"],["mist","#dcdcdc"]];
+var TONES=[["mint","#7BFFEC"],["ink","#111111"],["graphite","#555555"],["stone","#9a9a9a"],["sand","#c9bfae"],["mist","#dcdcdc"]];
 function tone(id){for(var i=0;i<TONES.length;i++)if(TONES[i][0]===id)return TONES[i][1];return"#555555";}
 function defaultLife(){return{bed:"22:30",wake:"06:15",train:"06:15",trainDur:45,trainRecur:"weekdays",workStart:"09:00",workEnd:"17:00"};}
 /* Same default day the prototype builds in applyLife(): Sleep, Train (+weekend), Work / Lunch / Work. */
@@ -67,7 +67,7 @@ function editor(sc,e,d){var n=!e.id,r=e.recur||"none";
  '<div class="sc-2"><div><label for="se-s">Start</label><input type="time" id="se-s" value="'+toHM(e.start)+'"></div><div><label for="se-e">End</label><input type="time" id="se-e" value="'+toHM(e.start+e.duration)+'"></div></div>'+
  '<label for="se-r">Repeat</label><select id="se-r">'+Object.keys(RECUR).map(function(k){return'<option value="'+k+'"'+(k===r?" selected":"")+'>'+RECUR[k]+'</option>';}).join("")+'</select>'+
  '<label>Tone</label><div class="sc-tones">'+TONES.map(function(t){return'<button type="button" data-tone="'+t[0]+'" aria-label="'+t[0]+'" aria-pressed="'+((e.tone||"graphite")===t[0])+'" style="background:'+t[1]+'"></button>';}).join("")+'</div>'+
- '<label for="se-n">Notes</label><textarea id="se-n" maxlength="500">'+esc(e.notes||"")+'</textarea>'+
+ '<label for="se-n">Notes</label><textarea id="se-n" maxlength="4000">'+esc(e.notes||"")+'</textarea>'+
  '<div class="row"><button class="primary" id="se-save">Save</button><button data-close>Cancel</button>'+(n?"":(e.recur&&e.recur!=="none"?'<button id="se-skip">Skip this day</button>':"")+'<button class="danger" id="se-del">Delete</button>')+'</div></div>';}
 function detail(sc,e,d){var done=(e.completedDates||[]).indexOf(d)>=0,rep=e.recur&&e.recur!=="none",end=e.start+e.duration;
  return'<div class="sc-back" data-close></div><div class="sc-sheet" id="sd" role="dialog" aria-modal="true" aria-labelledby="sd-title"><div class="sc-grab" aria-hidden="true"></div>'+
